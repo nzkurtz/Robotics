@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>hoop_shooter</name>
+  <version>0.1.0</version>
+  <description>Drive to a calibrated spot in front of the hoop (closest lidar object) and launch the ball.</description>
+  <maintainer email="pi@todo.todo">pi</maintainer>
+  <license>Apache-2.0</license>
+
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>std_srvs</exec_depend>
+  <exec_depend>example_interfaces</exec_depend>
+  <exec_depend>lx225_servo</exec_depend>
+  <exec_depend>closest_point</exec_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

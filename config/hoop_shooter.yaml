@@ -1,0 +1,44 @@
+launcher:
+  ros__parameters:
+    servo_id: 5
+    start_position: 700      # arm a little below parallel (ball loading position)
+    swing: 67                # servo units forward, about 80 deg at the arm (5:1 gearing)
+    swing_time_ms: 150       # same as ~/launch_slow.py; ~20 is flat out, larger is slower
+    start_tolerance: 15
+    move_back_time_ms: 2000
+
+motors:
+  ros__parameters:
+    max_command: 120          # hard cap on any motor command (full scale is 255)
+    watchdog_time: 0.5        # s without a command before the motors are stopped
+
+hoop_shooter:
+  ros__parameters:
+    target_file: /home/pi/hoop_target.yaml
+    auto_start: true          # start as soon as the lidar sees something
+    start_delay: 3.0          # s to wait after start-up before the first measurement
+    dry_run: false            # true: drive but do not launch
+    allow_motion: true        # false: never drive the motors (bench test)
+    reset_arm_after_shot: true
+    range_tolerance: 0.015    # m
+    max_range: 3.0            # m; give up if nothing is closer than this straight ahead
+    settle_time: 0.8          # s standing still before measuring
+    measure_time: 0.7         # s of lidar readings averaged per measurement
+    # Open-loop motor commands (0..255) used for all driving - keep them slow.
+    # Hardcoded unequal to cancel the veer: equal commands (80/80) ended up 10-20 deg left.
+    # Still ends up pointing left -> raise left_command or lower right_command; pointing right -> the reverse.
+    left_command: 120
+    right_command: 120
+    # Backward pair: with the forward values the robot turned slightly left when reversing.
+    # Still turns left when backing up -> raise back_right_command or lower back_left_command.
+    back_left_command: 93
+    back_right_command: 100
+    left_motor_sign: 1        # sign of the command that turns each wheel forward
+    right_motor_sign: 1       # (if the robot spins on the spot, flip one; if it backs away, flip both)
+    stop_lead: 0.075          # m; cut the motors this far before the spot. The robot coasts 5.5-7 cm
+                              # at these commands, so it lands on the spot or just short and rarely backs up.
+    nudge_below: 0.05         # m; smaller errors are fixed with one short timed nudge
+    nudge_speed: 0.13         # m/s; rough robot speed while driving (sets the nudge length)
+    max_drive_time: 30.0      # s
+    max_moves: 15
+    timeout: 90.0             # s for the whole run
